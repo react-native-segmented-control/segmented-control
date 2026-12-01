@@ -60,7 +60,7 @@ For android, no linking is needed, as the module is implemented in js.
 
 run `react-native link @react-native-segmented-control/segmented-control`
 
-or you can follow the instructions to [manually link this package](https://facebook.github.io/react-native/docs/linking-libraries-ios#manual-linking).
+or you can follow the instructions to [manually link this package](https://reactnative.dev/docs/linking-libraries-ios#manual-linking).
 
 ## Upgrading to React Native _0.60+_
 
@@ -310,5 +310,5 @@ The library is released under the MIT licence. For more information see [`LICENS
 [gha-badge]: https://github.com/react-native-segmented-control/segmented-control/workflows/Build/badge.svg
 [npm-badge]: https://img.shields.io/npm/v/@react-native-segmented-control/segmented-control.svg?style=flat-square
 [lean-core-badge]: https://img.shields.io/badge/Lean%20Core-Extracted-brightgreen.svg?style=flat-square
-[lean-core-issue]: https://github.com/facebook/react-native/issues/23313
+[lean-core-issue]: https://github.com/react/react-native/issues/23313
 [support-badge]: https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web-lightgrey.svg?style=flat-square
