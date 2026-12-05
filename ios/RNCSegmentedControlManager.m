@@ -10,6 +10,28 @@
 #import "RNCSegmentedControl.h"
 #import <React/RCTBridge.h>
 #import <React/RCTConvert.h>
+#import <React/RCTFont.h>
+
+// Resolves the font of a `fontStyle` or `activeFontStyle` prop the way React
+// Native resolves it for <Text>: `fontFamily` can be a family name ("Optima")
+// or a font name ("Optima-Bold"), and `fontWeight` picks the closest weight
+// available in that family. Anything that isn't set comes from `defaultFont`.
+static UIFont *RNCSegmentedControlFont(NSDictionary *json,
+                                       UIFont *defaultFont) {
+  // React Native accepts numeric weights (600) as well as strings ("600"), but
+  // RCTFont only understands strings.
+  id fontWeight = json[@"fontWeight"];
+  if ([fontWeight isKindOfClass:[NSNumber class]]) {
+    fontWeight = [fontWeight stringValue];
+  }
+  return [RCTFont updateFont:defaultFont
+                  withFamily:[RCTConvert NSString:json[@"fontFamily"]]
+                        size:[RCTConvert NSNumber:json[@"fontSize"]]
+                      weight:[RCTConvert NSString:fontWeight]
+                       style:nil
+                     variant:nil
+             scaleMultiplier:1];
+}
 
 @implementation RNCSegmentedControlManager
 
@@ -38,16 +60,8 @@ RCT_CUSTOM_VIEW_PROPERTY(fontStyle, NSObject, RNCSegmentedControl) {
     if (json) {
       UIColor *color = json[@"color"] ? [RCTConvert UIColor:json[@"color"]]
                                       : UIColor.labelColor;
-      NSInteger fontSize =
-          json[@"fontSize"] ? [RCTConvert NSInteger:json[@"fontSize"]] : 13.0;
-      UIFont *font = [UIFont systemFontOfSize:fontSize];
-      if (json[@"fontFamily"]) {
-        UIFont *tempFont = [UIFont fontWithName:json[@"fontFamily"]
-                                           size:fontSize];
-        if (tempFont != nil) {
-          font = tempFont;
-        }
-      }
+      UIFont *font =
+          RNCSegmentedControlFont(json, [UIFont systemFontOfSize:13.0]);
 
       NSDictionary *attributes = [NSDictionary
           dictionaryWithObjectsAndKeys:font, NSFontAttributeName, color,
@@ -65,12 +79,8 @@ RCT_CUSTOM_VIEW_PROPERTY(activeFontStyle, NSObject, RNCSegmentedControl) {
     if (json) {
       UIColor *color = json[@"color"] ? [RCTConvert UIColor:json[@"color"]]
                                       : UIColor.labelColor;
-      NSInteger fontSize =
-          json[@"fontSize"] ? [RCTConvert NSInteger:json[@"fontSize"]] : 13.0;
-      UIFont *font = [UIFont boldSystemFontOfSize:fontSize];
-      if (json[@"fontFamily"]) {
-        font = [UIFont fontWithName:json[@"fontFamily"] size:fontSize];
-      }
+      UIFont *font =
+          RNCSegmentedControlFont(json, [UIFont boldSystemFontOfSize:13.0]);
       NSDictionary *attributes = [NSDictionary
           dictionaryWithObjectsAndKeys:font, NSFontAttributeName, color,
                                        NSForegroundColorAttributeName, nil];
