@@ -22,6 +22,7 @@ import type {FontStyle, ViewStyle} from './types';
 type Props = Readonly<{|
   value: string | number | Object,
   tintColor?: ?string,
+  backgroundColor?: ?string,
   onSelect: () => void,
   selected: boolean,
   enabled: boolean,
@@ -47,6 +48,7 @@ export const SegmentedControlTab = ({
   dimmed = false,
   selected,
   tintColor,
+  backgroundColor,
   fontStyle = {},
   activeFontStyle = {},
   appearance,
@@ -69,7 +71,11 @@ export const SegmentedControlTab = ({
     if (textColor) {
       return textColor;
     }
-    if (tintColor) {
+    // The selected label sits on the tintColor slider, so it is white.
+    // Unselected labels sit on the control's background: they stay white on a
+    // custom backgroundColor, but not on the default light grey one, where
+    // white can't be read.
+    if (tintColor && (selected || backgroundColor)) {
       return 'white';
     }
     return colorScheme === 'dark' ? '#FFF' : '#000';

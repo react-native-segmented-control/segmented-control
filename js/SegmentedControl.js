@@ -154,6 +154,7 @@ const SegmentedControl = ({
                 key={index}
                 value={value}
                 tintColor={tintColor}
+                backgroundColor={backgroundColor}
                 tabStyle={tabStyle}
                 fontStyle={fontStyle}
                 activeFontStyle={activeFontStyle}
