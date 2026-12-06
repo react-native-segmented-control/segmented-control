@@ -18,19 +18,45 @@
 // available in that family. Anything that isn't set comes from `defaultFont`.
 static UIFont *RNCSegmentedControlFont(NSDictionary *json,
                                        UIFont *defaultFont) {
+  NSString *fontFamily = [RCTConvert NSString:json[@"fontFamily"]];
+  CGFloat fontSize =
+      [RCTConvert CGFloat:json[@"fontSize"]] ?: defaultFont.pointSize;
   // React Native accepts numeric weights (600) as well as strings ("600"), but
   // RCTFont only understands strings.
   id fontWeight = json[@"fontWeight"];
   if ([fontWeight isKindOfClass:[NSNumber class]]) {
     fontWeight = [fontWeight stringValue];
   }
-  return [RCTFont updateFont:defaultFont
-                  withFamily:[RCTConvert NSString:json[@"fontFamily"]]
-                        size:[RCTConvert NSNumber:json[@"fontSize"]]
-                      weight:[RCTConvert NSString:fontWeight]
-                       style:nil
-                     variant:nil
-             scaleMultiplier:1];
+  fontWeight = [RCTConvert NSString:fontWeight];
+
+  NSArray<NSString *> *familyFontNames =
+      fontFamily ? [UIFont fontNamesForFamilyName:fontFamily] : @[];
+  // A font name means that exact font unless `fontWeight` asks for another
+  // weight. RCTFont would take the first font of the family with the closest
+  // weight, so "Avenir-Oblique" could become "Avenir-BookOblique".
+  if (fontFamily && familyFontNames.count == 0 && !fontWeight) {
+    UIFont *font = [UIFont fontWithName:fontFamily size:fontSize];
+    if (font) {
+      return font;
+    }
+  }
+
+  UIFont *font = [RCTFont updateFont:defaultFont
+                          withFamily:fontFamily
+                                size:@(fontSize)
+                              weight:fontWeight
+                               style:nil
+                             variant:nil
+                     scaleMultiplier:1];
+  // When none of the family's fonts has the italic and condensed traits of
+  // `defaultFont`, RCTFont returns `defaultFont` unchanged (e.g. for Impact,
+  // whose only font is condensed). Use the family's first font instead, as
+  // <Text> does.
+  if (familyFontNames.count > 0 &&
+      [font.familyName caseInsensitiveCompare:fontFamily] != NSOrderedSame) {
+    font = [UIFont fontWithName:familyFontNames[0] size:fontSize] ?: font;
+  }
+  return font;
 }
 
 @implementation RNCSegmentedControlManager
@@ -67,6 +93,11 @@ RCT_CUSTOM_VIEW_PROPERTY(fontStyle, NSObject, RNCSegmentedControl) {
           dictionaryWithObjectsAndKeys:font, NSFontAttributeName, color,
                                        NSForegroundColorAttributeName, nil];
       [view setTitleTextAttributes:attributes forState:UIControlStateNormal];
+    } else {
+      // The prop was removed, so go back to the control's default.
+      NSDictionary *attributes =
+          [defaultView titleTextAttributesForState:UIControlStateNormal];
+      [view setTitleTextAttributes:attributes forState:UIControlStateNormal];
     }
   }
 #endif
@@ -84,6 +115,11 @@ RCT_CUSTOM_VIEW_PROPERTY(activeFontStyle, NSObject, RNCSegmentedControl) {
       NSDictionary *attributes = [NSDictionary
           dictionaryWithObjectsAndKeys:font, NSFontAttributeName, color,
                                        NSForegroundColorAttributeName, nil];
+      [view setTitleTextAttributes:attributes forState:UIControlStateSelected];
+    } else {
+      // The prop was removed, so go back to the control's default.
+      NSDictionary *attributes =
+          [defaultView titleTextAttributesForState:UIControlStateSelected];
       [view setTitleTextAttributes:attributes forState:UIControlStateSelected];
     }
   }
