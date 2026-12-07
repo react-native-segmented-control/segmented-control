@@ -49,12 +49,19 @@ static UIFont *RNCSegmentedControlFont(NSDictionary *json,
                              variant:nil
                      scaleMultiplier:1];
   // When none of the family's fonts has the italic and condensed traits of
-  // `defaultFont`, RCTFont returns `defaultFont` unchanged (e.g. for Impact,
-  // whose only font is condensed). Use the family's first font instead, as
-  // <Text> does.
+  // `defaultFont`, RCTFont returns `defaultFont` unchanged (e.g. for Impact or
+  // Avenir Next Condensed, whose fonts are all condensed). Without
+  // `fontWeight`, use the font that `fontWithName:` resolves the family name
+  // to, so styles without a weight keep their font. Otherwise use the family's
+  // first font, as <Text> does.
   if (familyFontNames.count > 0 &&
       [font.familyName caseInsensitiveCompare:fontFamily] != NSOrderedSame) {
-    font = [UIFont fontWithName:familyFontNames[0] size:fontSize] ?: font;
+    UIFont *familyFont =
+        fontWeight ? nil : [UIFont fontWithName:fontFamily size:fontSize];
+    if (!familyFont) {
+      familyFont = [UIFont fontWithName:familyFontNames[0] size:fontSize];
+    }
+    font = familyFont ?: font;
   }
   return font;
 }
