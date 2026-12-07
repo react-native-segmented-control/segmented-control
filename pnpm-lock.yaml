@@ -28,13 +28,13 @@ importers:
         version: 7.29.7(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/runtime':
         specifier: ^8.1.2
-        version: 8.1.4
+        version: 8.1.5
       '@react-native/babel-preset':
         specifier: 0.88.1
         version: 0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
       '@react-native/eslint-config':
         specifier: 0.88.1
-        version: 0.88.1(eslint@8.57.1(supports-color@8.1.1))(jest@30.5.2(@types/node@24.8.0)(supports-color@8.1.1))(prettier@3.10.1)(supports-color@8.1.1)(typescript@6.0.3)
+        version: 0.88.1(eslint@8.57.1(supports-color@8.1.1))(jest@30.5.2(@types/node@24.8.0)(supports-color@8.1.1))(prettier@3.10.2)(supports-color@8.1.1)(typescript@6.0.3)
       '@react-native/jest-preset':
         specifier: 0.88.1
         version: 0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)
@@ -61,7 +61,7 @@ importers:
         version: 30.5.2(@types/node@24.8.0)(supports-color@8.1.1)
       prettier:
         specifier: ^3.0.0
-        version: 3.10.1
+        version: 3.10.2
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -95,7 +95,7 @@ importers:
         version: 7.29.16(supports-color@8.1.1)
       '@babel/runtime':
         specifier: ^8.1.2
-        version: 8.1.4
+        version: 8.1.5
       '@react-native-community/cli':
         specifier: 20.2.0
         version: 20.2.0(supports-color@8.1.1)(typescript@6.0.3)
@@ -878,8 +878,8 @@ packages:
     resolution: {integrity: sha512-Y5tqevQaUAZhhj82BpYMNC1ssvLQTVAfwKdm8iy8qwmhvC2/CpcAu8OC+QEtjM7pMk7knx83u1Qj8gzkicyelw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/runtime@8.1.4':
-    resolution: {integrity: sha512-bJicjBos1Jtm3LT39yhIHiG9aI2MSwnUnRdZi/yms/QfJ4Jl53MzwmvZsdn04RwBhi9Re6Ot8vt5QZTThC5vQA==}
+  '@babel/runtime@8.1.5':
+    resolution: {integrity: sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==}
 
   '@babel/template@7.29.7':
     resolution: {integrity: sha512-puq+Gf35oI24FeN11LkoUQFqv9uwNeWpxXZi/Ji3rRIoKAzKnxRaZ+Gkj0vKS9ZCiTESfng1N9LyOyXvo+m+Gg==}
@@ -4740,8 +4740,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -6596,7 +6596,7 @@ snapshots:
 
   '@babel/runtime@7.29.14': {}
 
-  '@babel/runtime@8.1.4': {}
+  '@babel/runtime@8.1.5': {}
 
   '@babel/template@7.29.7':
     dependencies:
@@ -7888,7 +7888,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@react-native/eslint-config@0.88.1(eslint@8.57.1(supports-color@8.1.1))(jest@30.5.2(@types/node@24.8.0)(supports-color@8.1.1))(prettier@3.10.1)(supports-color@8.1.1)(typescript@6.0.3)':
+  '@react-native/eslint-config@0.88.1(eslint@8.57.1(supports-color@8.1.1))(jest@30.5.2(@types/node@24.8.0)(supports-color@8.1.1))(prettier@3.10.2)(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.16(supports-color@8.1.1)
       '@babel/eslint-parser': 7.29.13(@babel/core@7.29.16(supports-color@8.1.1))(eslint@8.57.1(supports-color@8.1.1))
@@ -7903,7 +7903,7 @@ snapshots:
       eslint-plugin-react: 7.37.5(eslint@8.57.1(supports-color@8.1.1))
       eslint-plugin-react-hooks: 7.1.1(eslint@8.57.1(supports-color@8.1.1))(supports-color@8.1.1)
       eslint-plugin-react-native: 5.0.0(eslint@8.57.1(supports-color@8.1.1))
-      prettier: 3.10.1
+      prettier: 3.10.2
     transitivePeerDependencies:
       - '@typescript/native'
       - jest
@@ -11546,7 +11546,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   pretty-format@29.7.0:
     dependencies:
