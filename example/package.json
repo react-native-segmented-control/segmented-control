@@ -12,7 +12,7 @@
   "dependencies": {
     "@react-native-segmented-control/segmented-control": "workspace:*",
     "react": "19.3.1",
-    "react-native": "0.88.1"
+    "react-native": "0.88.2"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
@@ -20,8 +20,8 @@
     "@react-native-community/cli": "20.2.0",
     "@react-native-community/cli-platform-android": "20.2.0",
     "@react-native-community/cli-platform-ios": "20.2.0",
-    "@react-native/babel-preset": "0.88.1",
-    "@react-native/metro-config": "0.88.1",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
     "@rnx-kit/metro-config": "^2.2.5",
     "mkdirp": "^3.0.1",
     "react-native-test-app": "^5.4.17"
