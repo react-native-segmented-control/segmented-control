@@ -28,7 +28,7 @@ importers:
         version: 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/runtime':
         specifier: ^8.1.2
-        version: 8.1.5
+        version: 8.1.7
       '@react-native/babel-preset':
         specifier: 0.88.2
         version: 0.88.2(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -95,7 +95,7 @@ importers:
         version: 7.29.17(supports-color@8.1.1)
       '@babel/runtime':
         specifier: ^8.1.2
-        version: 8.1.5
+        version: 8.1.7
       '@react-native-community/cli':
         specifier: 20.2.0
         version: 20.2.0(supports-color@8.1.1)(typescript@6.0.3)
@@ -1140,8 +1140,8 @@ packages:
     resolution: {integrity: sha512-Y5tqevQaUAZhhj82BpYMNC1ssvLQTVAfwKdm8iy8qwmhvC2/CpcAu8OC+QEtjM7pMk7knx83u1Qj8gzkicyelw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/runtime@8.1.5':
-    resolution: {integrity: sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==}
+  '@babel/runtime@8.1.7':
+    resolution: {integrity: sha512-x2lJOXFMNXl0gCy5Z94LBiqmnU/k4TavXkM1Qg9J73q+2il/uX2QBANgTN1mN5RwoonWeS+RmwjO5FaTSe3Sfw==}
 
   '@babel/template@7.29.17':
     resolution: {integrity: sha512-D4nOLKOzIBwn7/Z78h3UPEwzFObmPVTukBJ9+63BijgMVeLj6mQ77FJb6YCZ4QBo6VjAk/yj4QnpKusTcBy6vA==}
@@ -7192,7 +7192,7 @@ snapshots:
 
   '@babel/runtime@7.29.14': {}
 
-  '@babel/runtime@8.1.5': {}
+  '@babel/runtime@8.1.7': {}
 
   '@babel/template@7.29.17':
     dependencies:
