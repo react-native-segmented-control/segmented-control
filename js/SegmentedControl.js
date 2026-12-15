@@ -19,6 +19,14 @@ import type {SegmentedControlProps} from './types';
 import {SegmentedControlTab} from './SegmentedControlTab';
 import {SegmentsSeparators} from './SegmentsSeparators';
 
+// How far the slider moves from the first segment to reach the selected one.
+// Segments are laid out from right to left in RTL, so it moves left there.
+const getSliderOffset = (
+  segmentWidth: number,
+  selectedIndex: ?number,
+): number =>
+  (I18nManager.isRTL ? -segmentWidth : segmentWidth) * (selectedIndex || 0);
+
 /**
  * SegmentedControl
  * iOS 13 Style UISegmentedControl Component for Android and Web
@@ -71,7 +79,7 @@ const SegmentedControl = ({
     (width: number) => {
       const newSegmentWidth = values.length ? width / values.length : 0;
       if (newSegmentWidth !== segmentWidth) {
-        animation.setValue(newSegmentWidth * (selectedIndex || 0));
+        animation.setValue(getSliderOffset(newSegmentWidth, selectedIndex));
         setSegmentWidth(newSegmentWidth);
       }
     },
@@ -80,9 +88,8 @@ const SegmentedControl = ({
 
   React.useEffect(() => {
     if (animation && segmentWidth) {
-      let isRTL = I18nManager.isRTL ? -segmentWidth : segmentWidth;
       Animated.timing(animation, {
-        toValue: isRTL * (selectedIndex || 0),
+        toValue: getSliderOffset(segmentWidth, selectedIndex),
         duration: 300,
         easing: Easing.out(Easing.quad.bind(Easing)),
         useNativeDriver: true,

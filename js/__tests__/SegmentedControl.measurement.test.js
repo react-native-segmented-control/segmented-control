@@ -1,7 +1,7 @@
 /* eslint-env jest */
 
 import React from 'react';
-import {Animated, StyleSheet, View} from 'react-native';
+import {Animated, I18nManager, StyleSheet, View} from 'react-native';
 import renderer, {act} from 'react-test-renderer';
 import SegmentedControl from '../SegmentedControl.js';
 
@@ -104,5 +104,64 @@ describe('Android and web measurements', () => {
     act(() => container.props.onLayout({nativeEvent: {layout: {width: 300}}}));
     expect(setValue).toHaveBeenCalledWith(150);
     expect(sliderWidth()).toBe(146);
+  });
+});
+
+describe('Android slider position in RTL', () => {
+  let tree;
+  let setValue;
+  let timing;
+
+  beforeEach(() => {
+    jest.replaceProperty(I18nManager, 'isRTL', true);
+    setValue = jest.spyOn(Animated.Value.prototype, 'setValue');
+    timing = jest.spyOn(Animated, 'timing');
+    act(() => {
+      tree = renderer.create(
+        <SegmentedControl values={['One', 'Two', 'Three']} selectedIndex={2} />,
+      );
+    });
+  });
+
+  afterEach(() => {
+    act(() => tree.unmount());
+    jest.restoreAllMocks();
+  });
+
+  function layout(width) {
+    act(() => {
+      tree.root.findAllByType(View)[0].props.onLayout({
+        nativeEvent: {layout: {width}},
+      });
+    });
+  }
+
+  function animationTargets() {
+    return timing.mock.calls.map(([, config]) => config.toValue);
+  }
+
+  it('places the slider on the selected segment on the first layout', () => {
+    layout(300);
+    expect(setValue).toHaveBeenCalledWith(-200);
+    expect(animationTargets()).toEqual([-200]);
+  });
+
+  it('keeps the slider on the selected segment when the width changes', () => {
+    layout(300);
+    setValue.mockClear();
+    timing.mockClear();
+    layout(600);
+    expect(setValue).toHaveBeenCalledWith(-400);
+    expect(animationTargets()).toEqual([-400]);
+  });
+
+  it('animates the slider to a newly selected segment', () => {
+    layout(300);
+    act(() => {
+      tree.update(
+        <SegmentedControl values={['One', 'Two', 'Three']} selectedIndex={1} />,
+      );
+    });
+    expect(animationTargets()).toEqual([-200, -100]);
   });
 });
