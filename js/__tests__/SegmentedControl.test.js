@@ -1,7 +1,13 @@
 /* eslint-env jest */
 
 import React from 'react';
-import {Animated, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {
+  Animated,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import renderer, {act} from 'react-test-renderer';
 import SegmentedControl from '../SegmentedControl.js';
 
@@ -227,5 +233,76 @@ describe('Android and web momentary control', () => {
       nativeEvent: {value: 'Two', selectedSegmentIndex: 1},
     });
     expect(props.onValueChange.mock.calls).toEqual([['One'], ['One'], ['Two']]);
+  });
+});
+
+describe('Android and web label colors', () => {
+  function labelColors(props) {
+    let tree;
+    act(() => {
+      tree = renderer.create(
+        <SegmentedControl
+          values={['One', 'Two', 'Three']}
+          selectedIndex={0}
+          appearance="light"
+          {...props}
+        />,
+      );
+    });
+    const colors = tree.root
+      .findAllByType(Text)
+      .map((label) => StyleSheet.flatten(label.props.style).color);
+    act(() => tree.unmount());
+    return colors;
+  }
+
+  it('keeps unselected labels readable when tintColor is set', () => {
+    expect(labelColors({tintColor: 'red'})).toEqual(['white', '#000', '#000']);
+    expect(labelColors({tintColor: 'red', appearance: 'dark'})).toEqual([
+      'white',
+      '#FFF',
+      '#FFF',
+    ]);
+  });
+
+  it('keeps every label readable on a momentary control with tintColor', () => {
+    expect(labelColors({tintColor: 'red', momentary: true})).toEqual([
+      '#000',
+      '#000',
+      '#000',
+    ]);
+  });
+
+  it('keeps white unselected labels on a custom backgroundColor', () => {
+    expect(labelColors({tintColor: 'red', backgroundColor: 'navy'})).toEqual([
+      'white',
+      'white',
+      'white',
+    ]);
+  });
+
+  it('uses the color scheme for every label without tintColor', () => {
+    expect(labelColors({})).toEqual(['#000', '#000', '#000']);
+    expect(labelColors({backgroundColor: 'navy'})).toEqual([
+      '#000',
+      '#000',
+      '#000',
+    ]);
+  });
+
+  it('lets fontStyle and activeFontStyle colors take precedence', () => {
+    expect(
+      labelColors({tintColor: 'red', fontStyle: {color: 'green'}}),
+    ).toEqual(['green', 'green', 'green']);
+    expect(
+      labelColors({
+        tintColor: 'red',
+        fontStyle: {color: 'green'},
+        activeFontStyle: {color: 'blue'},
+      }),
+    ).toEqual(['blue', 'green', 'green']);
+    expect(
+      labelColors({tintColor: 'red', activeFontStyle: {color: 'blue'}}),
+    ).toEqual(['blue', '#000', '#000']);
   });
 });
