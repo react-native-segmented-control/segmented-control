@@ -7,7 +7,14 @@ packages:
 # on minimatch 9/10 even in their latest releases. Remove once upstream
 # moves to minimatch >= 11.0.1.
 overrides:
-  'glob@10>minimatch': ^11.0.1
-  'glob@13>minimatch': ^11.0.1
   'test-exclude@7>minimatch': ^11.0.1
   '@expo/fingerprint>minimatch': ^11.0.1
+  # glob 9.0.0 to 14.0.5 is affected by several advisories (fixed in 14.0.6).
+  # jest 30 still asks for glob 13 and test-exclude 7 for glob 10, so lift both
+  # to 14. glob 14 depends on minimatch 11, so the glob>minimatch overrides above
+  # are no longer needed.
+  'glob@10': ^14.0.9
+  'glob@13': ^14.0.9
+  # plist < 5.0.1 is affected by an advisory. simple-plist (via xcode, dev-only
+  # tooling) still asks for plist 3.
+  'plist@<5.0.1': ^5.2.2
