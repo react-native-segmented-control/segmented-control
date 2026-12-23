@@ -247,7 +247,7 @@ An object container
 
 - `color`: overrides color of selected segment text
 - `fontSize`: overrides font-size of selected segment text
-- `fontFamily`: overrides font-family of selected segment text
+- `fontFamily`: overrides font-family of selected segment text. On iOS, a font family (e.g. `'Optima'`) keeps the selected segment's bold weight unless `fontWeight` is set, so it now renders Optima Bold rather than Optima Regular. Use `fontWeight: 'normal'` for the regular face
 - `fontWeight`: overrides font-weight of selected segment text
 
 ### `tabStyle`
