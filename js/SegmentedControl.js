@@ -147,13 +147,13 @@ const SegmentedControl = ({
         {values &&
           values.map((value, index) => {
             const segmentDisabled = !!disabledIndices?.includes(index);
+            const customTestID = testIDS?.[index];
             return (
               <SegmentedControlTab
                 enabled={enabled && !segmentDisabled}
                 dimmed={segmentDisabled}
-                testID={
-                  (testIDS?.length ?? 0) > index ? testIDS[index] : `${index}`
-                }
+                testID={customTestID ?? `${index}`}
+                hasCustomTestID={customTestID != null}
                 selected={selectedIndex === index}
                 accessibilityHint={`${
                   index + 1
