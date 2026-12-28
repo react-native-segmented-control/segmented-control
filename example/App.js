@@ -132,6 +132,17 @@ const App = () => {
           activeFontStyle={styles.activeFontStyle}
         />
       </View>
+      <View style={styles.segmentSection}>
+        <Text style={[styles.text, {color: textColor}]}>
+          Segmented controls can have a custom fontWeight
+        </Text>
+        <SegmentedControl
+          values={['One', 'Two', 'Three']}
+          selectedIndex={0}
+          fontStyle={{fontWeight: '300'}}
+          activeFontStyle={{fontWeight: '800'}}
+        />
+      </View>
       <View>
         <Text style={[styles.text, {color: textColor}]}>
           Custom colors can be provided
