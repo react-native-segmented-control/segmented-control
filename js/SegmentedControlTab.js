@@ -32,6 +32,8 @@ type Props = Readonly<{|
   appearance?: 'dark' | 'light' | null,
   accessibilityHint?: string,
   testID?: string,
+  // Whether the testID is one the app chose, rather than the segment's index
+  hasCustomTestID?: boolean,
 |}>;
 
 function isBase64(str: unknown): boolean {
@@ -53,6 +55,7 @@ export const SegmentedControlTab = ({
   tabStyle,
   accessibilityHint,
   testID,
+  hasCustomTestID = false,
 }: Props): React.Node => {
   const colorSchemeHook = useColorScheme();
   const colorScheme = appearance || colorSchemeHook;
@@ -91,6 +94,9 @@ export const SegmentedControlTab = ({
     fontWeight: fontWeight,
   };
 
+  const textLabel =
+    typeof value === 'string' && !isBase64(value) ? value : testID;
+
   return (
     <TouchableOpacity
       style={[styles.container, tabStyle, dimmed && styles.dimmed]}
@@ -102,8 +108,9 @@ export const SegmentedControlTab = ({
       testID={testID}
       accessible={true}
       accessibilityLabel={Platform.select({
-        android: testID,
-        ios: typeof value === 'string' ? value : testID,
+        // A custom testID doubles as an accessibility id locator for UI tests
+        android: hasCustomTestID ? testID : textLabel,
+        ios: textLabel,
       })}>
       <View style={styles.default}>
         {typeof value === 'number' || typeof value === 'object' ? (

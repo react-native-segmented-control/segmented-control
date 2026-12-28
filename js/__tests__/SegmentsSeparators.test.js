@@ -37,6 +37,15 @@ describe('Android and web separators', () => {
   }
 
   it.each([
+    [[], 0],
+    [['One'], 0],
+    [['One', 'Two', 'Three'], 2],
+  ])('draws one separator between neighbours for %j', (values, count) => {
+    render({values});
+    expect(separators()).toHaveLength(count);
+  });
+
+  it.each([
     ['light', 'dark', DARK],
     ['dark', 'light', LIGHT],
     ['light', undefined, LIGHT],
