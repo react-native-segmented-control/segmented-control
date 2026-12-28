@@ -11,13 +11,16 @@ import {StyleSheet, View, useColorScheme} from 'react-native';
 type Props = Readonly<{|
   values: number,
   selectedIndex: ?number,
+  appearance?: 'dark' | 'light' | null,
 |}>;
 
 export const SegmentsSeparators = ({
   values,
   selectedIndex,
+  appearance,
 }: Props): React.Node => {
-  const colorScheme = useColorScheme();
+  const colorSchemeHook = useColorScheme();
+  const colorScheme = appearance || colorSchemeHook;
   const hide = (val: number) => {
     return selectedIndex === val || selectedIndex === val + 1;
   };

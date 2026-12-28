@@ -126,6 +126,7 @@ const SegmentedControl = ({
         <SegmentsSeparators
           values={values.length}
           selectedIndex={selectedIndex}
+          appearance={appearance}
         />
       )}
       {selectedIndex != null && segmentWidth ? (
